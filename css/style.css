@@ -54,14 +54,23 @@ section {
 
 section:last-of-type {
     margin-bottom: 0;
-    margin-top: 30vh;
+    margin-top: 60vh;
 }
 
 /*#region   header--------------------------------------------------------------------  */
+.nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
 .nav ul {
     display: flex;
     flex-direction: column;
-    gap: 5vh;
+    gap: 5vw;
+    list-style: none;
+    font-size: 1.5vw;
 }
 
 .header {
@@ -87,21 +96,6 @@ section:last-of-type {
     width: 15vw;
     aspect-ratio: 1 / 1;
     background-color: #dcdcdc;
-}
-
-.nav {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.nav ul {
-    display: flex;
-    flex-direction: column;
-    gap: 5vw;
-    list-style: none;
-    font-size: 1.5vw;
 }
 
 /* #endregion */
@@ -243,22 +237,24 @@ footer small {
 }
 
 /* #endregion */
-/*#region   index.html   top-works-----------------------------------------------------------*/
-.top-works {
-    position: relative;
-}
+/*#region   index.html  TOP-works-----------------------------------------------------------*/
 
-.top-works h2 {
-    margin-bottom: 4vw;
-}
 
 /* 本を並べる親要素 */
 .book-list {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 20vw);
     justify-content: center;
-    align-items: center;
-    gap: 4vw;
+    column-gap: 4vw;
+    row-gap: 5vw;
     width: 100%;
+    margin-bottom: 15vh;
+}
+
+
+.book-list>a {
+    display: block;
+    width: 20vw;
 }
 
 /* 本1冊 */
@@ -287,7 +283,64 @@ footer small {
     inset: 0;
     
     box-shadow: 1.6vw 1.8vw 3vw #0003;
+    overflow: hidden;
 }
+
+
+/* 画像 */
+.cover-image {
+    position: absolute;
+    top: 0;
+    left: 8.8%;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* 画像を切り取る */
+.cover-fit .cover-image {
+    object-fit: cover;
+}
+
+.cover-fit .cover-image155 {
+    object-position: 50% 50%;
+    width: 21vw;
+    height: auto;
+}
+
+
+/* 文字を配置する範囲 */
+.cover-content {
+    position: absolute;
+    top: 0;
+    left: 8.8%;
+    width: 91.2%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* 画像全体を収める */
+.cover-contain .cover-image {
+    object-fit: contain;
+    width: 15vw;
+    height: 40vh;
+}
+
+
+.cover-content p {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 80%;
+    box-sizing: border-box;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    font-size: 0.8vw;
+}
+
 
 /* 背表紙 */
 .book-spine {
@@ -299,12 +352,12 @@ footer small {
     box-shadow: 0.8vw 0 1.2vw #0002;
 }
 
-.book1 .book-cover{
+.book .book-cover{
     background: #d5aad5;
         border: 1px solid #a77ba7;
 }
 
-.book1 .book-spine {
+.book .book-spine {
     background: linear-gradient(to right,
                 #976d97,
                 #bc8fbc);
@@ -312,87 +365,27 @@ footer small {
 }
 
 
+
+
 /* 表紙の文字 */
 .book-title {
     position: absolute;
-    top: 50%;
-    left: 55%;
+    top: 20%;
+    left: 50%;
     transform: translate(-50%, -50%);
+    width: 85%;
     text-align: center;
-}
-
-.gotoworks{
-    font-size: 2vw;
-    position: absolute;
-    top: 87%;
-    right: 7%;
-    display: inline-block;
-    border: 1px solid #000;
-    border-radius: 30vw;
-    padding: 0.05vw 2vw 0.1vw;
+    box-sizing: border-box;
+    font-size: 1.5vw;
 }
 
 
 
-/* #endregion */
-/*#region   profile.html    TOP-----------------------------------------------------------*/
-.profile {
-    display: flex;
-}
-
-.profile-left {
-    width: 60%;
-    background-color: #2dbd53;
-}
-
-.like {
-    display: flex;
-}
-
-.profile-right {
-    width: 40%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #626262;
-}
-
-
-
-
-/* #endregion */
-.strength {}
-
-/* #endregion */
-/*#region   profile.html    TOP-----------------------------------------------------------*/
-.profile {
-    display: flex;
-}
-
-.profile-left {
-    width: 60%;
-    background-color: #2dbd53;
-}
-
-.like {
-    display: flex;
-}
-
-.profile-right {
-    width: 40%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #626262;
-}
-
-
-
-
-/* #endregion */
-/*#region   WORKS.html-----------------------------------------------------------*/
 .works-works {
     position: relative;
+    height: auto;
+        min-height: 100vh;
+        padding-bottom: 10vw;
 }
 
 .works-works h2 {
@@ -403,10 +396,10 @@ footer small {
     position: relative;
     z-index: 10;
     list-style: none;
-        padding: 0;
-        margin: 0 0 4.5vw 2vw;
-        display: flex;
-        gap: 3vw;
+    padding: 0;
+    margin: 0 0 4.5vw 2vw;
+    display: flex;
+    gap: 3vw;
 }
 
 .works-works .filter li {
@@ -448,6 +441,35 @@ footer small {
 
 .works-works .book.hide {
     display: none;
+}
+
+.back-to-works {
+    display: block;
+    margin-left: 85%;
+}
+
+
+/* #endregion */
+/*#region   profile.html    TOP-----------------------------------------------------------*/
+.profile {
+    display: flex;
+}
+
+.profile-left {
+    width: 60%;
+    background-color: #2dbd53;
+}
+
+.like {
+    display: flex;
+}
+
+.profile-right {
+    width: 40%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #626262;
 }
 
 /* #endregion */

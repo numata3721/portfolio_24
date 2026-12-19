@@ -9,6 +9,7 @@
     <!--jQuery本体-->
     <script src="js/jquery-1.11.2.min.js"></script>
     <script src="js/common.js" defer></script>
+    <script src="js/works.js"></script>
 
     <!--ready関数-->
     <script>
@@ -28,7 +29,7 @@
         <nav class="nav">
             <ul>
                 <li><a href="PROFILE/PROFILE.html">PROFILE</a></li>
-                <li><a href="WORKS/WORKS.html">WORKS</a></li>
+                <li><a href="#works">WORKS</a></li>
                 <li><a href="#contact">CONTACT</a></li>
             </ul>
         </nav>
@@ -63,50 +64,125 @@
                 </div>
             </div>
         </section>
-        <section class="top-works">
+        <section class="works-works" id="works">
             <h2>WORKS</h2>
-        
+            <ul class="filter">
+                <li class="active" data-filter="all">
+                    <span class="filter-circle"></span>
+                    ALL
+                </li>
+                <li data-filter="graphic">
+                    <span class="filter-circle"></span>
+                    GRAPHIC
+                </li>
+                <li data-filter="package">
+                    <span class="filter-circle"></span>
+                    PACKAGE
+                </li>
+                <li data-filter="web">
+                    <span class="filter-circle"></span>
+                    WEB
+                </li>
+            </ul>
+
             <div class="book-list">
-        
-                <a href="WORKS/WORKS.html?category=graphic#works-top" class="book book1">
-                    <div class="book-pages"></div>
-                    <div class="book-cover">
-                        <div class="book-spine"></div>
-                        <div class="book-title">
-                            <h3>ＧＲＡＰＨＩＣ</h3>
+                <a href="">
+                    <div class="book book2" data-category="graphic">
+                        <div class="book-pages"></div>
+
+                        <div class="book-cover cover-contain">
+
+                            <img src="img/kousokukairo_oudannmaku.png" alt="" class="cover-image cover-image1">
+
+                            <div class="cover-content">
+                                <div class="cover-blur"></div>
+                                <h3 class="book-title">ＧＲＡＰＨＩＣ</h3>
+                                <p>MY DESIGN WORKS</p>
+                            </div>
+
+                            <div class="book-spine"></div>
                         </div>
                     </div>
                 </a>
-        
-                <a href="WORKS/WORKS.html?category=package#works-top" class="book book2">
-                    <div class="book-pages"></div>
-                    <div class="book-cover">
-                        <div class="book-spine"></div>
-                        <div class="book-title">
-                            <h3>ＰＡＣＫＡＧＥ</h3>
+                <a href="">
+                    <div class="book book1" data-category="graphic">
+                        <div class="book-pages"></div>
+
+                        <div class="book-cover cover-fit">
+
+                            <img src="#" alt="" class="cover-image cover-image1.55">
+
+                            <div class="cover-content">
+                                <div class="cover-blur"></div>
+                                <h3 class="book-title">ＧＲＡＰＨＩＣ</h3>
+                                <p>MY DESIGN WORKS #aaaa #aaaa</p>
+                            </div>
+
+                            <div class="book-spine"></div>
                         </div>
                     </div>
                 </a>
-        
-                <a href="WORKS/WORKS.html?category=web#works-top" class="book book3">
-                    <div class="book-pages"></div>
-                    <div class="book-cover">
-                        <div class="book-spine"></div>
-                        <div class="book-title">
-                            <h3>ＷＥＢ</h3>
+                <a href="">
+                    <div class="book book1.5" data-category="graphic">
+                        <div class="book-pages"></div>
+
+                        <div class="book-cover cover-contain">
+
+                            <img src="images/cover1.jpg" alt="" class="cover-image">
+
+                            <div class="cover-content">
+                                <div class="cover-blur"></div>
+                                <h3 class="book-title">ＧＲＡＰＨＩＣ</h3>
+                                <p>MY DESIGN WORKS aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+                            </div>
+
+                            <div class="book-spine"></div>
                         </div>
                     </div>
                 </a>
-        
+                <a href="">
+                    <div class="book book2" data-category="package">
+                        <div class="book-pages"></div>
+
+                        <div class="book-cover cover-contain">
+
+                            <img src="images/cover1.jpg" alt="" class="cover-image">
+
+                            <div class="cover-content">
+                                <div class="cover-blur"></div>
+                                <h3 class="book-title">ＰＡＣＫＡＧＥ</h3>
+                                <p>MY DESIGN WORKS</p>
+                            </div>
+
+                            <div class="book-spine"></div>
+                        </div>
+                    </div>
+                </a>
+                <a href="">
+                    <div class="book book2" data-category="web">
+                        <div class="book-pages"></div>
+
+                        <div class="book-cover cover-contain">
+
+                            <img src="images/cover1.jpg" alt="" class="cover-image">
+
+                            <div class="cover-content">
+                                <div class="cover-blur"></div>
+                                <h3 class="book-title">ＷＥＢ</h3>
+                                <p>MY DESIGN WORKS</p>
+                            </div>
+
+                            <div class="book-spine"></div>
+                        </div>
+                    </div>
+                </a>
             </div>
-        
-            <a href="WORKS/WORKS.html#works-top" class="gotoworks">all works …</a>
+            <a href="#works" class="back-to-works">works topへ戻る</a>
         </section>
         <section class="contact" id="contact">
             <div>
                 <h2>CONTACT</h2>
                 <a class="mail-btn" href="mailto:kmmmtkkm42m010@gmail.com">kmmmtkkm42m010@gmail.com</a>
-
             </div>
         </section>
     </main>

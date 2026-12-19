@@ -1,3 +1,6 @@
+// ==================================
+// セクションスクロール
+// ==================================
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -35,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         requestAnimationFrame(animation);
     }
 
-    // マウスホイールでsectionを切り替える
+    // マウスホイール
     window.addEventListener("wheel", (event) => {
 
         if (isScrolling) {
@@ -46,6 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (event.ctrlKey) return;
 
         const currentY = window.scrollY;
+        const direction = event.deltaY > 0 ? 1 : -1;
 
         let currentIndex = 0;
 
@@ -59,7 +63,25 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
 
-        const direction = event.deltaY > 0 ? 1 : -1;
+        const currentSection = sections[currentIndex];
+
+        const sectionTop =
+            currentSection.getBoundingClientRect().top + window.scrollY;
+
+        const sectionBottom =
+            sectionTop + currentSection.offsetHeight;
+
+        // 縦に長いセクションの中では通常スクロール
+        if (direction > 0 &&
+            currentY < sectionBottom - window.innerHeight - 5) {
+            return;
+        }
+
+        if (direction < 0 && currentY > sectionTop + 5) {
+            return;
+        }
+
+        // 次のセクションへ
         const targetIndex = currentIndex + direction;
 
         if (targetIndex < 0 || targetIndex >= sections.length) {
@@ -86,100 +108,76 @@ history.scrollRestoration = "manual";
 
 let isRestoring = true;
 
-// 保存位置を復元する関数
-function restoreScrollPosition() {
+// ページごとの保存キー
+const scrollKey =
+    "scrollY:" + window.location.pathname + window.location.search;
 
-    // URLにハッシュがある場合は復元しない
+
+// ページ読み込み後に位置を復元
+window.addEventListener("load", function () {
+
+    // ハッシュがある場合は指定位置を優先
     if (window.location.hash) {
-        console.log("【ハッシュ移動を優先】", window.location.hash);
+        isRestoring = false;
         return;
     }
 
-    const savedPosition = sessionStorage.getItem("scrollY");
-
-    console.log("【復元する位置】", savedPosition);
+    const savedPosition = sessionStorage.getItem(scrollKey);
 
     if (savedPosition !== null) {
-        window.scrollTo(0, Number(savedPosition));
+
+        requestAnimationFrame(function () {
+            window.scrollTo(0, Number(savedPosition));
+            isRestoring = false;
+        });
+
+    } else {
+        isRestoring = false;
     }
 
-    console.log("【復元後】", window.scrollY);
-}
-
-// ページ読み込み時
-window.addEventListener("load", function () {
-
-    restoreScrollPosition();
-
-    // 300ミリ秒後にも復元
-    setTimeout(function () {
-        restoreScrollPosition();
-
-        isRestoring = false;
-
-        console.log("【保存開始】", window.scrollY);
-
-    }, 300);
-
 });
+
 
 // スクロール位置を保存
 window.addEventListener("scroll", function () {
 
     if (isRestoring) return;
 
-    if (window.scrollY === 0) return;
-
-    sessionStorage.setItem("scrollY", window.scrollY);
+    sessionStorage.setItem(scrollKey, window.scrollY);
 
 }, { passive: true });
 
 
-setTimeout(function () {
-    console.log("【1秒後】", window.scrollY);
-}, 1000);
+// ==================================
+// 別ページへの移動時
+// 移動先の保存位置をリセット
+// ==================================
 
-setTimeout(function () {
-    console.log("【3秒後】", window.scrollY);
-}, 3000);
-window.addEventListener("scroll", function () {
-    console.log("【スクロール変化】", window.scrollY);
-});
-const originalScrollTo = window.scrollTo;
+document.addEventListener("click", function (event) {
 
-window.scrollTo = function (...args) {
-    console.trace("【scrollTo実行元】", args);
-    return originalScrollTo.apply(window, args);
-};
-window.addEventListener("scroll", function () {
+    const link = event.target.closest("a");
 
-    if (window.scrollY === 0) {
-        console.trace("【スクロールが0になった原因調査】");
+    if (!link) return;
+
+    if (link.target === "_blank" || link.hasAttribute("download")) {
+        return;
     }
 
-}, { passive: true });
+    const url = new URL(link.href, window.location.href);
 
-// ページ再読み込みの確認
-document.addEventListener("DOMContentLoaded", function () {
-    console.log("【確認】DOMContentLoaded 発生");
-});
+    // 同じサイト内の別ページへの移動だけ処理
+    if (url.origin !== window.location.origin) return;
 
-window.addEventListener("load", function () {
-    console.log("【確認】load 発生");
-});
+    // ページが変わる場合
+    if (
+        url.pathname !== window.location.pathname ||
+        url.search !== window.location.search
+    ) {
 
-let previousHeight = document.documentElement.scrollHeight;
+        const destinationKey =
+            "scrollY:" + url.pathname + url.search;
 
-setInterval(function () {
-    const currentHeight = document.documentElement.scrollHeight;
-
-    if (currentHeight !== previousHeight) {
-        console.log("【ページ高さの変化】", {
-            変更前: previousHeight,
-            変更後: currentHeight,
-            スクロール位置: window.scrollY
-        });
-
-        previousHeight = currentHeight;
+        sessionStorage.removeItem(destinationKey);
     }
-}, 100);
+
+});
