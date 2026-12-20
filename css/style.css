@@ -280,51 +280,62 @@ footer small {
 /* 表紙 */
 .book-cover {
     position: absolute;
-    inset: 0;
-    
-    box-shadow: 1.6vw 1.8vw 3vw #0003;
+    top: 0;
+    left: 8.8%;
+    width: 91.2%;
+    height: 100%;
     overflow: hidden;
+    background: #d5aad5;
+    border: 1px solid #a77ba7;
+    box-shadow: 1.6vw 1.8vw 3vw #0003;
+    box-sizing: border-box;
 }
 
 
-/* 画像 */
+/* 通常の本の画像 */
 .cover-image {
     position: absolute;
     top: 0;
-    left: 8.8%;
+    left: 0;
     width: 100%;
     height: 100%;
     z-index: 0;
 }
 
-/* 画像を切り取る */
-.cover-fit .cover-image {
+/* 写真を切り取る本 */
+.cover-fit .cover-image,
+.cover-contain .cover-image {
     object-fit: cover;
 }
 
-.cover-fit .cover-image155 {
-    object-position: 50% 50%;
-    width: 21vw;
-    height: auto;
+.book1 .cover-photo {
+    position: absolute;
+    width: 80%;
+    height: 40%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
 }
 
+.book1 .cover-image1 {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 100% 30%;
+    transform: scale(1.1);
+}
 
 /* 文字を配置する範囲 */
 .cover-content {
     position: absolute;
     top: 0;
-    left: 8.8%;
-    width: 91.2%;
+    left: 0;
+    width: 100%;
     height: 100%;
     z-index: 1;
 }
 
-/* 画像全体を収める */
-.cover-contain .cover-image {
-    object-fit: contain;
-    width: 15vw;
-    height: 40vh;
-}
 
 
 .cover-content p {
@@ -349,19 +360,22 @@ footer small {
     left: 0;
     width: 8.8%;
     height: 100%;
+    background: linear-gradient(to right, #976d97, #bc8fbc);
+    border-right: 1px solid #976d97;
     box-shadow: 0.8vw 0 1.2vw #0002;
+    z-index: 2;
 }
 
-.book .book-cover{
-    background: #d5aad5;
-        border: 1px solid #a77ba7;
+.book1 .book-cover{
+    background: #edeff5;
+        border: 1px solid #e6e8f4;
 }
 
-.book .book-spine {
+.book1 .book-spine {
     background: linear-gradient(to right,
-                #976d97,
-                #bc8fbc);
-        border-right: 1px solid #976d97;
+                #2e386b,
+                #6875b6);
+        border-right: 1px solid #666f99;
 }
 
 
@@ -457,11 +471,57 @@ footer small {
 
 .profile-left {
     width: 60%;
-    background-color: #2dbd53;
+    background-color: #e4e4e4;
+}
+
+.profile-left .name {
+    margin-bottom: 6vh;
+}
+
+.profile-left .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.profile-left h2{
+    font-size: 2.5vw;
+    line-height: 1;
+    transform: translateX(-0.15em);
+}
+.profile-left small{
+    font-size: 1vw;
+    opacity: 0.5;
+}
+
+.profile-left-top {
+    margin: 15% 13% 10%;
+}
+
+.profile-left-bottom {
+    padding: 0 5%;
+}
+
+.profile-left-bottom h3{
+    font-size: 1.5vw;
+    margin-bottom: 5vh;
 }
 
 .like {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.like div{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.like p{
+    text-align: center;
 }
 
 .profile-right {
