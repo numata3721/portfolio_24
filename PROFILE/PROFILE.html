@@ -1,21 +1,14 @@
 <!DOCTYPE HTML>
 <html lang="ja">
+
 <head>
-<meta charset="utf-8">
-<title>タイトル</title>
-<link href="/css/reset.css" rel="stylesheet">
-<link href="/css/style.css" rel="stylesheet">
-<!--jQuery本体-->
-<script src="/js/jquery-1.11.2.min.js"></script>
-<script src="/js/common.js" defer></script>
-
-<!--ready関数-->
-<script>
-$(function(){
-
-});
-</script>
-
+    <meta charset="utf-8">
+    <title>タイトル</title>
+    <link href="/css/reset.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <!--jQuery本体-->
+    <script src="/js/jquery-1.11.2.min.js"></script>
+    <script src="/js/common.js" defer></script>
 </head>
 
 <body>
@@ -50,15 +43,15 @@ $(function(){
                     <h3>趣味</h3>
                     <div class="like">
                         <div>
-                            <img src="" alt="ハートとペンライト">
+                            <img src="/img/osikatu.png" alt="ハートとペンライト">
                             <p>推し活</p>
                         </div>
                         <div>
-                            <img src="" alt="恐竜と銃">
+                            <img src="/img/game.png" alt="恐竜と銃">
                             <p>ゲーム</p>
                         </div>
                         <div>
-                            <img src="" alt="寝てる羊とオムライス">
+                            <img src="/img/other.png" alt="寝てる羊とオムライス">
                             <p>寝ること<br>食べること</p>
                         </div>
                     </div>
@@ -67,25 +60,100 @@ $(function(){
             <img src="#" alt="♡" class="profile-right">
         </section>
         <section class="personality">
-            <div>
+            <div class="personalitytag">
                 <h2>性格</h2>
                 <small>personality</small>
             </div>
+            <div>
+                <div class="personality-slider-top">
+                    <div>
+                        <img src="/img/personality1.png" alt="#">
+                        <div class="personality-slider">
+                            <p>人と話してから考える</p>
+                            <p>自分で考えてから話す</p>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="/img/personality2.png" alt="#">
+                        <div class="personality-slider">
+                            <p>目の前の事実を基に考える</p>
+                            <p>物事の背景や意味を考える</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="personality-slider-middle">
+                    <p>私を一言で表すと</p>
+                    <h3>人懐っこいこだわりや</h3>
+                    <p>です。</p>
+                </div>
+                <div class="personality-slider-bottom">
+                    <div>
+                        <img src="/img/personality3.png" alt="#">
+                        <div class="personality-slider">
+                            <p>理屈を基に判断する</p>
+                            <p>気持ちや価値観を大切にする</p>
+                        </div>
+                    </div>
+                    <div>
+                        <img src="/img/personality4.png" alt="#">
+                        <div class="personality-slider">
+                            <p>方向を定めて進みたい</p>
+                            <p>より良い答えを探したい</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
         <section class="strength">
-            <div>
+            <div class="strengthtag">
                 <h2>強み</h2>
                 <small>strength</small>
             </div>
-            <div>
-                <a href="/index.html#works">works一覧へ</a>
+            <div class="strength-content">
+                <div class="strength-contentitem">
+                    <h4>粘り強さ</h4>
+                    <img src="/img/strength1.png" alt="#">
+                    <p>さまざまな可能性を
+                        考え、より良い
+                        デザインを探せる</p>
+                </div>
+                <div class="strength-contentitem">
+                    <h4>具体化力</h4>
+                    <img src="/img/strength2.png" alt="#">
+                    <p>表面的なデザイン
+                        だけでなく、
+                        目的や意図を軸に
+                        設計できる</p>
+                </div>
+                <div class="strength-contentitem">
+                    <h4>傾聴力</h4>
+                    <img src="/img/strength3.png" alt="#">
+                    <p>メンバーの意見を
+                        取り入れ、
+                        自分の考えを持ち、
+                        より良い形に
+                        まとめて提案できる。</p>
+                </div>
+                <div class="strength-contentitem">
+                    <h4>観察力</h4>
+                    <img src="/img/strength4.png" alt="#">
+                    <p>ユーザー視点で考え
+                        完成イメージとの
+                        違和感を見つけ
+                        デザインの改善に
+                        つなげられる。</p>
+                </div>
+            </div>
+
+            <div class="strength-button">
+                <a href="/index.html#works" class="worksbutton">works一覧へ</a>
             </div>
         </section>
         <section class="contact" id="contact">
             <div>
                 <h2>CONTACT</h2>
                 <a class="mail-btn" href="mailto:kmmmtkkm42m010@gmail.com">kmmmtkkm42m010@gmail.com</a>
-        
+
             </div>
         </section>
     </main>
