@@ -9,6 +9,7 @@ html {
 body {
     /* background-color: #bdbdbd; */
     position: relative;
+    background-color: #fff;
 }
 
 body h2 {
@@ -27,13 +28,44 @@ body h2 {
 
 .accents {
     position: absolute;
-    height: auto;
+    width: 15vw;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    
+    filter: blur(3vw);
 }
 
 .accents1 {
+    width: 20vw;
+    top: 1%;
+    left: 60%;
+    background-color: #F0D0E180;
+}
+.accents2 {
+    width: 15vw;
+    top: 5%;
+    left: 75%;
+    background-color: #C6C5E080;
+    z-index: 2;
+}
+.accents3 {
     width: 15vw;
     top: 10%;
-    left: 5%;
+    left: 3%;
+    background-color: #7CBCE780;
+    z-index: 1;
+}
+.accents4 {
+    width: 10vw;
+    top: 16%;
+    left: 70%;
+    background-color: #C6C5E080;
+}
+.accents5 {
+    width: 15vw;
+    top: 30%;
+    left: 3%;
+    background-color: #F0D0E180;
 }
 
 a,
@@ -49,7 +81,7 @@ section {
     height: 100vh;
     margin-bottom: 15vh;
     padding: 3vw 7vw;
-    background-color: #fafeff;
+    /* background-color: #fafeff; */
 }
 
 section:last-of-type {
@@ -73,6 +105,28 @@ section:last-of-type {
     font-size: 1.5vw;
 }
 
+.nav ul li a {
+    color: #fff !important;
+    mix-blend-mode: normal !important;
+    font-weight: 900;
+}
+
+/* PROFILE：ピンク */
+.nav ul li:nth-child(1) a {
+    text-shadow:0 0 1em #ed7ab7 !important;
+}
+
+/* WORKS：ブルー */
+.nav ul li:nth-child(2) a {
+    text-shadow: 0 0 1em #7572dc !important;
+}
+
+/* CONTACT：パープル */
+.nav ul li:nth-child(3) a {
+    text-shadow: 0 0 1em #6db8e9 !important;
+}
+
+
 .header {
     position: fixed;
     width: 15vw;
@@ -84,7 +138,7 @@ section:last-of-type {
     flex-direction: column;
     align-items: center;
 
-    background-color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.05);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         border-left: 0.05vw solid rgba(255, 255, 255, 0.1);
@@ -123,7 +177,7 @@ footer {
     
     box-sizing: border-box;
 
-    background-color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-left: 0.05vw solid rgba(255, 255, 255, 0.1);
@@ -631,28 +685,16 @@ footer small {
 
 /* #endregion */
 /*#region   kousokukairo.html    -----------------------------------------------------------*/
+
 .works-detail {
-    background-color: #eeeae0;
-
+    background-color: rgb(200, 209, 241);
     background-image:
-        radial-gradient(
-            ellipse at 20% 30%,
-            rgba(255, 255, 255, 0.5),
-            transparent 50%
-        ),
-        radial-gradient(
-            ellipse at 80% 70%,
-            rgba(190, 180, 160, 0.12),
-            transparent 50%
-        ),
-        repeating-linear-gradient(
-            0deg,
-            rgba(120, 110, 90, 0.025) 0,
-            rgba(120, 110, 90, 0.025) 1px,
-            transparent 1px,
-            transparent 4px
-        );
-
+        radial-gradient(ellipse at 15% 20%, rgba(255, 255, 255, 0.55), transparent 40%),
+        radial-gradient(ellipse at 75% 15%, rgba(161, 166, 191,0.18), transparent 45%),
+        radial-gradient(ellipse at 40% 65%, rgba(255, 255, 255, 0.4), transparent 50%),
+        radial-gradient(ellipse at 90% 85%, rgba(90, 95, 119, 0.2), transparent 45%),
+        radial-gradient(ellipse at 10% 90%, rgba(255, 255, 255, 0.35), transparent 40%),
+        radial-gradient(ellipse at 55% 35%, rgba(171, 178, 211, 0.12), transparent 35%);
     background-attachment: fixed;
 }
 
